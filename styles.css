@@ -287,12 +287,6 @@ body.cursor-on .cursor-glow {
 .nav-logo:hover .logo-mark {
   transform: rotate(-8deg);
 }
-.logo-text {
-  font-size: 1.02rem;
-}
-.logo-dot {
-  color: var(--accent);
-}
 
 .nav-links {
   position: relative;
