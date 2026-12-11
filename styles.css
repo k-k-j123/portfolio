@@ -231,34 +231,110 @@ body.cursor-on .cursor-glow {
   left: 0;
   right: 0;
   z-index: 100;
-  padding: 20px 24px;
-  transition: padding 0.35s var(--ease-out);
+  padding: 0 24px;
+  pointer-events: none;
 }
 .nav-inner {
   position: relative;
   max-width: fit-content;
+  min-width: 104px;
+  min-height: 30px;
   margin: 0 auto;
   display: flex;
   align-items: center;
-  gap: 16px;
-  padding: 12px 14px 12px 20px;
-  border-radius: 16px;
-  border: 1px solid transparent;
   justify-content: center;
-  transition:
-    background 0.35s ease,
-    border-color 0.35s ease,
-    box-shadow 0.35s ease;
-}
-.nav.scrolled {
-  padding: 12px 24px;
-}
-.nav.scrolled .nav-inner {
-  background: rgba(10, 11, 14, 0.72);
+  padding: 6px 18px;
+  border-radius: 0 0 14px 14px;
+  background: rgba(10, 11, 14, 0.82);
   -webkit-backdrop-filter: blur(18px);
   backdrop-filter: blur(18px);
-  border-color: var(--hairline);
-  box-shadow: 0 18px 50px rgba(3, 8, 5, 0.5);
+  border: 1px solid var(--hairline);
+  border-top: none;
+  box-shadow: 0 14px 40px rgba(3, 8, 5, 0.55);
+  pointer-events: auto;
+  cursor: pointer;
+  transition:
+    padding 0.45s var(--ease-out),
+    border-radius 0.45s var(--ease-out),
+    background 0.35s ease,
+    border-color 0.35s ease,
+    box-shadow 0.45s var(--ease-out);
+}
+.nav.scrolled .nav-inner {
+  background: rgba(10, 11, 14, 0.9);
+  border-color: var(--hairline-strong);
+}
+.nav-inner:hover,
+.nav-inner:focus-within {
+  padding: 10px 14px;
+  border-radius: 0 0 18px 18px;
+  border-color: var(--hairline-strong);
+  box-shadow: 0 22px 56px rgba(3, 8, 5, 0.7);
+  cursor: default;
+}
+
+.nav-notch-indicator {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  transition:
+    opacity 0.25s ease 0.14s,
+    transform 0.32s var(--ease-out) 0.12s;
+}
+.nav-notch-line {
+  width: 34px;
+  height: 3px;
+  border-radius: 999px;
+  background: var(--accent);
+  box-shadow: 0 0 10px rgba(52, 211, 153, 0.55);
+  transition:
+    width 0.3s var(--ease-out),
+    opacity 0.25s ease;
+}
+.nav-inner:hover .nav-notch-indicator,
+.nav-inner:focus-within .nav-notch-indicator {
+  opacity: 0;
+  transform: scaleX(0.4);
+  transition:
+    opacity 0.16s ease,
+    transform 0.2s var(--ease-out);
+}
+
+.nav-links-wrap {
+  display: grid;
+  grid-template-columns: 0fr;
+  grid-template-rows: 0fr;
+  pointer-events: none;
+  transition:
+    grid-template-columns 0.45s var(--ease-out),
+    grid-template-rows 0.45s var(--ease-out);
+}
+.nav-links-clip {
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(-6px);
+  transition:
+    opacity 0.16s ease,
+    transform 0.25s var(--ease-out);
+}
+.nav-inner:hover .nav-links-wrap,
+.nav-inner:focus-within .nav-links-wrap {
+  grid-template-columns: 1fr;
+  grid-template-rows: 1fr;
+  pointer-events: auto;
+}
+.nav-inner:hover .nav-links-clip,
+.nav-inner:focus-within .nav-links-clip {
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity 0.3s ease 0.12s,
+    transform 0.38s var(--ease-out) 0.08s;
 }
 
 .nav-logo {
@@ -293,6 +369,7 @@ body.cursor-on .cursor-glow {
   display: flex;
   align-items: center;
   gap: 2px;
+  width: max-content;
 }
 .nav-links a {
   position: relative;
@@ -1473,14 +1550,24 @@ body.cursor-on .cursor-glow {
 
 @media (max-width: 900px) {
   .nav {
-    padding: 14px 16px;
-  }
-  .nav.scrolled {
-    padding: 10px 16px;
+    padding: 0 16px;
   }
   .nav-inner {
-    padding: 10px 12px 10px 14px;
-    border-radius: var(--radius-md);
+    min-width: auto;
+    min-height: auto;
+    padding: 6px 12px;
+    border-radius: 0 0 14px 14px;
+    border-top: none;
+    background: rgba(10, 11, 14, 0.9);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  .nav-notch-indicator {
+    display: none;
+  }
+  .nav-links-wrap,
+  .nav-links-clip {
+    display: contents;
   }
   .nav-toggle {
     display: flex;
@@ -1489,6 +1576,7 @@ body.cursor-on .cursor-glow {
     position: fixed;
     inset: 0;
     z-index: 1;
+    width: auto;
     flex-direction: column;
     justify-content: center;
     align-items: center;
