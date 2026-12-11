@@ -236,15 +236,15 @@ body.cursor-on .cursor-glow {
 }
 .nav-inner {
   position: relative;
-  max-width: calc(var(--container) + 40px);
+  max-width: fit-content;
   margin: 0 auto;
   display: flex;
   align-items: center;
-  justify-content: space-between;
   gap: 16px;
   padding: 12px 14px 12px 20px;
   border-radius: 16px;
   border: 1px solid transparent;
+  justify-content: center;
   transition:
     background 0.35s ease,
     border-color 0.35s ease,
