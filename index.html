@@ -6,15 +6,15 @@
     <title>Kaushik Joshi — Java / Spring Boot Developer</title>
     <meta
       name="description"
-      content="Kaushik Joshi — Java and Spring Boot developer. Three end-to-end backend projects, two cloud deployments, and a self-hosted Ubuntu/Docker server."
+      content="Kaushik Joshi is a Java and Spring Boot developer focused on backend systems, cloud deployments, and practical software."
     />
     <meta
       property="og:title"
-      content="Kaushik Joshi — Java / Spring Boot Developer"
+      content="Kaushik Joshi — Backend Developer"
     />
     <meta
       property="og:description"
-      content="Java, Spring Boot, REST APIs, SQL and Docker. I build backend systems that actually do something."
+      content="Java, Spring Boot, REST APIs, SQL and Docker. Backend systems, thoughtfully built and ready to run."
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -23,7 +23,7 @@
       rel="stylesheet"
     />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
-    <meta name="theme-color" content="#0a0b0e" />
+    <meta name="theme-color" content="#f5f3ed" />
     <meta name="twitter:card" content="summary" />
     <meta property="og:type" content="website" />
     <link rel="stylesheet" href="styles.css" />
@@ -34,9 +34,13 @@
 
     <header class="nav" id="nav">
       <div class="nav-inner">
-        <span class="nav-notch-indicator" aria-hidden="true">
-          <span class="nav-notch-line"></span>
-        </span>
+        <a class="nav-logo" href="#hero" aria-label="Kaushik Joshi, home">
+          <span class="logo-mark" aria-hidden="true">KJ</span>
+          <span class="nav-brand-copy">
+            <strong>Kaushik Joshi</strong>
+            <small>Backend developer</small>
+          </span>
+        </a>
         <div class="nav-links-wrap">
           <div class="nav-links-clip">
             <nav class="nav-links" id="navLinks" aria-label="Primary">
@@ -47,7 +51,7 @@
               <a href="#achievements">Achievements</a>
               <a href="#contact">Contact</a>
               <a
-                href="https://drive.google.com/file/d/1pudVAex53ew1eMdNcZnnzceZqA490J3M/view?usp=sharing"
+                href="https://drive.google.com/file/d/16fUcWyyDHrspVJmviV00U_uji_BE7XP_/view?usp=sharing"
                 class="nav-resume"
                 target="_blank"
                 rel="noopener"
@@ -60,7 +64,8 @@
         <button
           class="nav-toggle"
           id="navToggle"
-          aria-label="Toggle menu"
+          aria-label="Open navigation"
+          aria-controls="navLinks"
           aria-expanded="false"
         >
           <span></span><span></span><span></span>
@@ -70,17 +75,11 @@
 
     <main id="main">
       <section class="hero" id="hero">
-        <div class="hero-bg" aria-hidden="true">
-          <div class="hero-grid"></div>
-          <div class="hero-glow hero-glow--1"></div>
-          <div class="hero-glow hero-glow--2"></div>
-          <div class="hero-noise"></div>
-        </div>
-
         <div class="hero-inner">
           <p class="hero-eyebrow">
             <span class="status-dot" aria-hidden="true"></span>
-            Java / Spring Boot Developer
+            <span>Java / Spring Boot Developer</span>
+            <span class="hero-availability">Open to internships</span>
           </p>
           <h1 class="hero-name">Kaushik Joshi</h1>
           <h2 class="hero-headline">
@@ -97,16 +96,12 @@
               View My Work <span class="btn-arrow" aria-hidden="true">→</span>
             </a>
             <a
-              href="https://drive.google.com/file/d/1B-4TdSsLERTlfHrewfztPoxKEvxhknnM/view?usp=sharing"
+              href="https://drive.google.com/file/d/16fUcWyyDHrspVJmviV00U_uji_BE7XP_/view?usp=sharing"
               class="btn btn-ghost"
               target="_blank"
               rel="noopener"
-              download
             >
-              Download Resume
-              <span class="btn-arrow btn-arrow--down" aria-hidden="true"
-                >↓</span
-              >
+              View Resume <span class="btn-arrow" aria-hidden="true">↗</span>
             </a>
           </div>
           <div class="hero-socials">
@@ -128,42 +123,30 @@
         </div>
 
         <div class="hero-panel" aria-hidden="true">
-          <div class="panel-bar">
-            <span></span><span></span><span></span>
-            <span class="panel-bar-title">kaushik@dev ~ system</span>
+          <div class="system-card-top">
+            <span class="system-label">A practical build loop</span>
+            <span class="system-spark"></span>
           </div>
-          <div class="panel-body">
-            <p class="panel-line">
-              <span class="prompt">kaushik@dev:~$</span> whoami
-            </p>
-            <p class="panel-out">
-              <span class="ok">›</span
-              ><strong>Java / Spring Boot Developer</strong>
-              <span class="dim">// backend · cloud · devops</span>
-            </p>
-            <p class="panel-line">
-              <span class="prompt">kaushik@dev:~$</span> stack --check
-            </p>
-            <ul class="panel-checks">
-              <li><span class="ok">✓</span>Java</li>
-              <li><span class="ok">✓</span>Spring Boot</li>
-              <li><span class="ok">✓</span>REST APIs</li>
-              <li><span class="ok">✓</span>SQL</li>
-              <li><span class="ok">✓</span>Docker</li>
-              <li><span class="ok">✓</span>AWS Cloud</li>
-            </ul>
-            <p class="panel-line">
-              <span class="prompt">kaushik@dev:~$</span> status
-            </p>
-            <p class="panel-status">
-              <span class="pulse-dot" aria-hidden="true"></span>
-              OPEN TO INTERNSHIPS
-              <span class="panel-caret" aria-hidden="true"></span>
-            </p>
-            <p class="panel-clock">
-              <span class="clock-label">pune · ist</span>
-              <span data-clock>--:--:--</span>
-            </p>
+          <h2 class="system-card-title">From first model<br />to <em>running system.</em></h2>
+          <div class="system-flow">
+            <div class="system-node">
+              <span class="system-node-tag">01 <i> / THINK</i></span>
+              <strong>Model the problem</strong>
+              <small>Data · boundaries · API</small>
+            </div>
+            <div class="system-node">
+              <span class="system-node-tag">02 <i> / BUILD</i></span>
+              <strong>Make it dependable</strong>
+              <small>Java · Spring Boot · SQL</small>
+            </div>
+            <div class="system-node">
+              <span class="system-node-tag">03 <i> / SHIP</i></span>
+              <strong>Run it in the real world</strong>
+              <small>Docker · AWS · Linux</small>
+            </div>
+          </div>
+          <div class="system-card-foot">
+            <span>Backend</span><span>Cloud</span><span>DevOps</span>
           </div>
         </div>
       </section>
@@ -262,7 +245,6 @@
                 href="https://github.com/k-k-j123/SmartStock_CRM"
                 target="_blank"
                 rel="noopener"
-                data-spotlight
               >
                 <span class="work-index" aria-hidden="true">01</span>
                 <div class="work-body">
@@ -309,7 +291,6 @@
                 href="https://github.com/k-k-j123/autolog"
                 target="_blank"
                 rel="noopener"
-                data-spotlight
               >
                 <span class="work-index" aria-hidden="true">02</span>
                 <div class="work-body">
@@ -347,7 +328,6 @@
                 href="https://github.com/k-k-j123/Moody"
                 target="_blank"
                 rel="noopener"
-                data-spotlight
               >
                 <span class="work-index" aria-hidden="true">03</span>
                 <div class="work-body">
@@ -380,7 +360,7 @@
             </article>
 
             <article class="work-item reveal">
-              <div class="work-row" data-spotlight>
+              <div class="work-row">
                 <span class="work-index" aria-hidden="true">04</span>
                 <div class="work-body">
                   <div class="work-title">
@@ -407,37 +387,6 @@
               </div>
             </article>
 
-            <article class="work-item reveal">
-              <div class="work-row" data-spotlight>
-                <span class="work-index" aria-hidden="true">05</span>
-                <div class="work-body">
-                  <div class="work-title">
-                    <h3>Job Openings Bot</h3>
-                    <span class="work-position"
-                      >Hermes Agent · cron · Telegram · 2026</span
-                    >
-                  </div>
-                  <p class="work-desc">
-                    Automated my own job hunt: a Thursday 6 pm cron job scrapes
-                    listings, filters them against my resume, and pushes 10
-                    relevant openings to a Telegram channel. Hosted on the home
-                    server.
-                  </p>
-                  <div class="work-stack">
-                    <span>Hermes Agent</span><span>Tinyfish MCP</span
-                    ><span>cron</span><span>Telegram</span>
-                  </div>
-                  <ul class="work-highlights">
-                    <li>Thursday 6 pm cron runs, filtered against my resume</li>
-                    <li>Pushes 10 relevant openings to a Telegram channel</li>
-                    <li>
-                      Retired when model credits ran out and host uptime proved
-                      unreliable
-                    </li>
-                  </ul>
-                </div>
-              </div>
-            </article>
           </div>
 
           <div class="work-footer reveal">

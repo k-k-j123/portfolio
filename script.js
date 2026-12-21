@@ -15,12 +15,23 @@
   const closeMenu = () => {
     navToggle.classList.remove("open");
     navLinks.classList.remove("open");
+    document.body.classList.remove("nav-open");
     navToggle.setAttribute("aria-expanded", "false");
+    navToggle.setAttribute("aria-label", "Open navigation");
   };
+  document.querySelector(".nav-logo").addEventListener("click", closeMenu);
   navToggle.addEventListener("click", () => {
     const open = navLinks.classList.toggle("open");
     navToggle.classList.toggle("open", open);
+    document.body.classList.toggle("nav-open", open);
     navToggle.setAttribute("aria-expanded", String(open));
+    navToggle.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && navLinks.classList.contains("open")) closeMenu();
+  });
+  window.addEventListener("resize", () => {
+    if (window.innerWidth > 900 && navLinks.classList.contains("open")) closeMenu();
   });
   navLinks.querySelectorAll("a").forEach((a) => a.addEventListener("click", closeMenu));
 
@@ -53,6 +64,8 @@
     links.forEach((l) => {
       const isActive = l.getAttribute("href") === `#${current}`;
       l.classList.toggle("active", isActive);
+      if (isActive) l.setAttribute("aria-current", "location");
+      else l.removeAttribute("aria-current");
       if (isActive) active = l;
     });
     moveIndicator(active);
@@ -123,51 +136,6 @@
       { threshold: 0.5 }
     );
     counters.forEach((el) => cio.observe(el));
-  }
-
-  /* Live IST clock in the hero panel */
-  const clock = document.querySelector("[data-clock]");
-  if (clock) {
-    const fmt = new Intl.DateTimeFormat("en-GB", {
-      timeZone: "Asia/Kolkata",
-      hour: "2-digit",
-      minute: "2-digit",
-      second: "2-digit",
-      hour12: false,
-    });
-    const update = () => { clock.textContent = `${fmt.format(new Date())} IST`; };
-    update();
-    setInterval(update, 1000);
-  }
-
-  /* Subtle cursor glow — fine pointers only, no reduced motion */
-  const glow = document.querySelector("[data-cursor-glow]");
-  if (glow && window.matchMedia("(hover: hover) and (pointer: fine)").matches && !reduceMotion) {
-    document.body.classList.add("cursor-on");
-    let x = window.innerWidth / 2;
-    let y = window.innerHeight / 2;
-    let tx = x;
-    let ty = y;
-    const raf = () => {
-      x += (tx - x) * 0.12;
-      y += (ty - y) * 0.12;
-      glow.style.transform = `translate3d(${x}px, ${y}px, 0)`;
-      requestAnimationFrame(raf);
-    };
-    window.addEventListener("mousemove", (e) => { tx = e.clientX; ty = e.clientY; }, { passive: true });
-    requestAnimationFrame(raf);
-  }
-
-  /* Cursor-tracking spotlight on work rows — fine pointers only */
-  const spotlightEls = document.querySelectorAll("[data-spotlight]");
-  if (spotlightEls.length && !reduceMotion && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
-    spotlightEls.forEach((el) => {
-      el.addEventListener("mousemove", (e) => {
-        const r = el.getBoundingClientRect();
-        el.style.setProperty("--mx", `${e.clientX - r.left}px`);
-        el.style.setProperty("--my", `${e.clientY - r.top}px`);
-      });
-    });
   }
 
   /* Footer year */
